@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Store</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        table {
+            width: 70%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #007BFF;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Book Store</h1>
+
+<?php
+
+// Load XML file
+$xml = simplexml_load_file("books.xml");
+
+// Check if XML loaded successfully
+if ($xml === false) {
+    echo "<p>Failed to load XML file.</p>";
+} else {
+
+    echo "<table>";
+    echo "<tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Price ($)</th>
+          </tr>";
+
+    // Loop through each book
+    foreach($xml->book as $book) {
+
+        echo "<tr>";
+        echo "<td>" . $book->title . "</td>";
+        echo "<td>" . $book->author . "</td>";
+        echo "<td>" . $book->price . "</td>";
+        echo "</tr>";
+    }
+
+    echo "</table>";
+}
+?>
+
+</body>
+</html>
